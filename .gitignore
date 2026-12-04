@@ -1,0 +1,32 @@
+# Dependencies and build output
+node_modules/
+dist/
+dist-electron/
+release/
+out/
+*.tsbuildinfo
+
+# Downloaded engine binary: run "npm run rclone" before building
+resources/bin/rclone.exe
+
+# Smoke-test output contains local paths and test artifacts
+smoke/
+smoke-*.log
+*.log
+
+# Portable application state
+CloudDockData/
+NexusDriveData/
+
+# Local environment and editor files
+.env
+.env.*
+.vscode/
+.idea/
+*.swp
+*~
+
+# Windows and macOS noise
+Thumbs.db
+Desktop.ini
+.DS_Store

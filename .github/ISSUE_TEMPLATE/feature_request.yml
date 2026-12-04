@@ -1,0 +1,58 @@
+name: Feature request
+description: Suggest a capability, provider guide, or improvement for CloudDock.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the problem first, then the solution you have in mind. That makes it easier to
+        compare alternatives and keep CloudDock local-first.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: What are you trying to do that is difficult or impossible today?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: What should CloudDock do? Include a mockup or workflow if useful.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other tools, workarounds, or designs you have tried.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Sources and providers
+        - Files and previews
+        - Search
+        - Duplicates
+        - Mounts
+        - Transfers
+        - Browser and sign-in
+        - Customization
+        - Settings, backup, or security
+        - Windows integration
+        - Documentation
+        - Build or packaging
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: This can work without a CloudDock account, telemetry, or a cloud database.
+          required: true
+        - label: I searched existing issues and discussions for a similar request.
+          required: true

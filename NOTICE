@@ -1,0 +1,43 @@
+CloudDock
+Copyright 2026 Chetan Patel (https://github.com/chetanpatel0)
+
+CloudDock is an original work by Chetan Patel. This NOTICE file is part of
+the distribution and must be kept with the LICENSE file when CloudDock or a
+modified version of it is copied, redistributed, or republished.
+
+Attribution notice for redistributions
+--------------------------------------
+
+The Apache License 2.0 requires redistributions and derivative works to keep
+the copyright, licence, and attribution notices that ship with the Work. If
+you rebrand CloudDock, publish a modified build, or include CloudDock in
+another product, include this credit in a visible Credits, Attribution, or
+About section of your README, website, or application:
+
+    CloudDock was originally created by Chetan Patel
+    (https://github.com/chetanpatel0). This project is based on or
+    includes CloudDock.
+
+You may add your own copyright and attribution notices alongside this one.
+You may use your own product name, icon, and branding. You may not state or
+imply that the original author endorses, sponsors, or maintains your version.
+The CloudDock name and logo are not granted as trademarks by the Apache
+License 2.0.
+
+Third-party components
+----------------------
+
+CloudDock bundles or depends on third-party software, including rclone-extra,
+Electron, Chromium, Node.js, React, Zustand, FlexSearch, and Lucide. Their
+licences and copyright notices are listed in THIRD-PARTY-NOTICES.md, which is
+also part of this distribution. rclone-extra is derived from rclone:
+
+    Copyright (C) 2012 by Nick Craig-Wood
+    https://github.com/rclone/rclone
+
+The full rclone licence text is included at
+resources/bin/rclone-COPYING.txt in the source tree and inside the packaged
+application.
+
+The application's source code and documentation are licensed under the Apache
+License 2.0. See LICENSE for the complete terms.

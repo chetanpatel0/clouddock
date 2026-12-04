@@ -1,0 +1,136 @@
+{
+  "name": "clouddock",
+  "productName": "CloudDock",
+  "version": "2.0.0",
+  "description": "CloudDock — one window for every disk, folder and cloud drive. A local-first Windows drive hub powered by rclone-extra.",
+  "main": "dist-electron/main.js",
+  "author": "Chetan Patel (https://github.com/chetanpatel0)",
+  "license": "Apache-2.0",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chetanpatel0/clouddock.git"
+  },
+  "homepage": "https://github.com/chetanpatel0/clouddock#readme",
+  "bugs": {
+    "url": "https://github.com/chetanpatel0/clouddock/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "dist": "npm run build && electron-builder --win --dir",
+    "dist:zip": "npm run build && electron-builder --win zip",
+    "dist:portable": "npm run build && electron-builder --win portable",
+    "dist:installer": "npm run build && electron-builder --win nsis",
+    "dist:all": "npm run build && electron-builder --win zip portable nsis",
+    "smoke": "cross-env CLOUDDOCK_SMOKE=1 electron .",
+    "checksums": "node scripts/checksums.mjs",
+    "rclone": "node scripts/get-rclone.mjs",
+    "providers": "node scripts/gen-providers.mjs",
+    "icon": "node scripts/make-icon.mjs",
+    "pack": "npm run build && electron-builder --win --dir"
+  },
+  "dependencies": {
+    "flexsearch": "^0.7.43",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "cross-env": "^7.0.3",
+    "electron": "^33.4.11",
+    "electron-builder": "^26.0.12",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11",
+    "vite-plugin-electron": "^0.29.0"
+  },
+  "build": {
+    "appId": "com.clouddock.app",
+    "productName": "CloudDock",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "resources",
+        "to": "resources"
+      },
+      {
+        "from": "build/icon.png",
+        "to": "icon.png"
+      }
+    ],
+    "extraFiles": [
+      {
+        "from": "README.md",
+        "to": "README.md"
+      },
+      {
+        "from": "LICENSE",
+        "to": "LICENSE"
+      },
+      {
+        "from": "NOTICE",
+        "to": "NOTICE"
+      },
+      {
+        "from": "THIRD-PARTY-NOTICES.md",
+        "to": "THIRD-PARTY-NOTICES.md"
+      },
+      {
+        "from": "CHANGELOG.md",
+        "to": "CHANGELOG.md"
+      },
+      {
+        "from": "CONTRIBUTING.md",
+        "to": "CONTRIBUTING.md"
+      },
+      {
+        "from": "SECURITY.md",
+        "to": "SECURITY.md"
+      },
+      {
+        "from": "docs",
+        "to": "docs"
+      }
+    ],
+    "win": {
+      "target": [
+        "dir",
+        "zip",
+        "portable",
+        "nsis"
+      ],
+      "icon": "build/icon.ico",
+      "requestedExecutionLevel": "asInvoker",
+      "artifactName": "CloudDock-${version}-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "CloudDock-${version}-portable.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "CloudDock",
+      "artifactName": "CloudDock-Setup-${version}.${ext}"
+    }
+  }
+}

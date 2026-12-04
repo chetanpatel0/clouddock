@@ -1,0 +1,77 @@
+name: Bug report
+description: Something in CloudDock is broken or behaves unexpectedly.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please remove passwords, OAuth tokens, cookies, and personal file
+        paths from anything you paste here.
+  - type: input
+    id: version
+    attributes:
+      label: CloudDock version
+      description: Find it in Settings → About or in the installer filename.
+      placeholder: "2.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows version
+      options:
+        - Windows 11
+        - Windows 10
+        - Windows Server
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: build
+    attributes:
+      label: How did you install CloudDock?
+      options:
+        - Installer (CloudDock-Setup-2.0.0.exe)
+        - Portable ZIP (CloudDock-2.0.0-x64.zip)
+        - Single-file portable (CloudDock-2.0.0-portable.exe)
+        - Built from source
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the exact clicks or actions that lead to the problem.
+      placeholder: |
+        1. Open CloudDock
+        2. Add a Google Drive source
+        3. Click ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Screenshots, error text, provider name, mount type, or anything else that helps.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues for the same problem.
+          required: true
+        - label: I removed passwords, tokens, cookies, and personal file paths from this report.
+          required: true
