@@ -1,0 +1,19 @@
+# Dependabot configuration for CloudDock.
+#
+# Minor and patch updates are grouped into one pull request per week.
+# Major versions still arrive separately so they can be tested before merging.
+
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
