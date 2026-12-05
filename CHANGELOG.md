@@ -4,15 +4,52 @@ All notable changes to CloudDock are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
-CloudDock 2.0.0 is the first public release. Earlier builds were private development snapshots and
-were not tagged or published, so there is no reliable historical patch list to reproduce. If you
-have notes for a pre-2.0 build, add them above 2.0.0.
+CloudDock 2.0.0 is the first public release. CloudDock 2.0.1 is a security and maintenance update.
+Earlier builds were private development snapshots and were not tagged or published, so there is no
+reliable historical patch list to reproduce. If you have notes for a pre-2.0 build, add them above
+2.0.0.
 
 ---
 
 ## [Unreleased]
 
 Nothing yet. Add upcoming user-visible changes here before a release.
+
+---
+
+## [2.0.1] — 2026-12-05
+
+Security and maintenance release. There are no feature changes.
+
+### Changed
+
+- Upgraded the bundled Electron runtime from 33.4.11 to 42.11.16, bringing the Chromium engine and
+  Electron security fixes up to date.
+- Upgraded `cross-spawn` from 7.0.6 to 7.1.2 in the build tooling.
+- Added grouped Dependabot configuration so minor and patch dependency updates arrive as one weekly
+  pull request, while major upgrades remain separate for testing.
+
+### Security
+
+- Electron 42.11.16 resolves the upstream Electron security advisories that affected Electron 33.
+- This is a runtime security update; application behaviour and features are unchanged.
+
+### Release assets
+
+| Asset | Purpose |
+| --- | --- |
+| `CloudDock-2.0.1-x64.zip` | Portable ZIP build |
+| `CloudDock-2.0.1-portable.exe` | Single-file portable launcher |
+| `CloudDock-Setup-2.0.1.exe` | Per-user NSIS installer |
+| `SHA256SUMS.txt` | SHA-256 checksums for all three builds |
+
+Download them from the [v2.0.1 release](https://github.com/chetanpatel0/clouddock/releases/tag/v2.0.1).
+
+### Known issues
+
+The [2.0.0 known issues](https://github.com/chetanpatel0/clouddock/blob/main/CHANGELOG.md#known-issues-in-200)
+still apply. The builds remain unsigned, Google Drive still needs installed Chrome or Edge, and cloud
+mounts still require WinFsp.
 
 ---
 
@@ -196,8 +233,10 @@ Download them from the [v2.0.0 release](https://github.com/chetanpatel0/clouddoc
 
 | Version | Date | Status |
 | --- | --- | --- |
+| 2.0.1 | 2026-12-05 | Security and maintenance release |
 | 2.0.0 | 2026-12-04 | First public release |
 | 1.x | — | Private development builds; no public tags or reliable patch notes |
 
-[Unreleased]: https://github.com/chetanpatel0/clouddock/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/chetanpatel0/clouddock/compare/v2.0.1...HEAD
+[2.0.1]: https://github.com/chetanpatel0/clouddock/releases/tag/v2.0.1
 [2.0.0]: https://github.com/chetanpatel0/clouddock/releases/tag/v2.0.0

@@ -4,6 +4,10 @@ This guide takes CloudDock from the folder on your PC to a public GitHub reposit
 README, an Apache-2.0 licence, contribution docs, a changelog, and a **v2.0.0** release with
 downloadable builds and SHA-256 checksums.
 
+> This walkthrough was written for the first public release, v2.0.0. For later releases, replace the
+> version numbers and use the matching `RELEASE_NOTES_v*.md` file. The repository and release process
+> are otherwise unchanged.
+
 You will do everything manually. Commands are written for **PowerShell** on Windows. Replace
 `Chetan Patel` and the email with your own details where shown.
 

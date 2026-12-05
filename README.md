@@ -38,16 +38,16 @@ WebDAV, a NAS, and local disks, and who want one calm window instead of a dozen 
 
 ---
 
-## Download CloudDock 2.0.0
+## Download CloudDock 2.0.1
 
 All builds are for **Windows 10/11 x64**. Download them from the
 [latest GitHub Release](https://github.com/chetanpatel0/clouddock/releases/latest).
 
 | Build | File | Best for |
 | --- | --- | --- |
-| **Installer** (recommended) | [`CloudDock-Setup-2.0.0.exe`](https://github.com/chetanpatel0/clouddock/releases/latest/download/CloudDock-Setup-2.0.0.exe) | Normal desktop use. Per-user install, Start Menu and desktop shortcuts, standard Windows uninstall entry. |
-| **Portable ZIP** | [`CloudDock-2.0.0-x64.zip`](https://github.com/chetanpatel0/clouddock/releases/latest/download/CloudDock-2.0.0-x64.zip) | A fully self-contained folder. Extract anywhere and run `CloudDock.exe`. |
-| **Single-file portable** | [`CloudDock-2.0.0-portable.exe`](https://github.com/chetanpatel0/clouddock/releases/latest/download/CloudDock-2.0.0-portable.exe) | One `.exe` to carry around. It unpacks to `%TEMP%` while running. |
+| **Installer** (recommended) | [`CloudDock-Setup-2.0.1.exe`](https://github.com/chetanpatel0/clouddock/releases/latest/download/CloudDock-Setup-2.0.1.exe) | Normal desktop use. Per-user install, Start Menu and desktop shortcuts, standard Windows uninstall entry. |
+| **Portable ZIP** | [`CloudDock-2.0.1-x64.zip`](https://github.com/chetanpatel0/clouddock/releases/latest/download/CloudDock-2.0.1-x64.zip) | A fully self-contained folder. Extract anywhere and run `CloudDock.exe`. |
+| **Single-file portable** | [`CloudDock-2.0.1-portable.exe`](https://github.com/chetanpatel0/clouddock/releases/latest/download/CloudDock-2.0.1-portable.exe) | One `.exe` to carry around. It unpacks to `%TEMP%` while running. |
 | **Checksums** | [`SHA256SUMS.txt`](https://github.com/chetanpatel0/clouddock/releases/latest/download/SHA256SUMS.txt) | Verify that a download is complete and unmodified. |
 
 ### Verify a download
@@ -55,7 +55,7 @@ All builds are for **Windows 10/11 x64**. Download them from the
 In PowerShell, in the folder where you saved the files:
 
 ```powershell
-Get-FileHash .\CloudDock-Setup-2.0.0.exe -Algorithm SHA256
+Get-FileHash .\CloudDock-Setup-2.0.1.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -72,7 +72,7 @@ release page also shows the same values. If they differ, delete the download and
 
 ### Installer
 
-1. Run `CloudDock-Setup-2.0.0.exe`.
+1. Run `CloudDock-Setup-2.0.1.exe`.
 2. The per-user installer needs no administrator rights. Choose any writable folder.
 3. Launch **CloudDock** from the Start Menu or the desktop shortcut.
 
@@ -85,7 +85,7 @@ indexes, or cloud logins.
 
 ### ZIP build
 
-1. Download `CloudDock-2.0.0-x64.zip`.
+1. Download `CloudDock-2.0.1-x64.zip`.
 2. Extract it anywhere you can write: Desktop, a USB stick, an external SSD.
 3. Run `CloudDock.exe`.
 
@@ -95,7 +95,7 @@ folders are migrated automatically.
 
 ### Single-file portable build
 
-`CloudDock-2.0.0-portable.exe` is a self-extracting launcher for the same app. It keeps
+`CloudDock-2.0.1-portable.exe` is a self-extracting launcher for the same app. It keeps
 `CloudDockData` beside the `.exe` you launched, but unpacks its program files into `%TEMP%` while it
 runs and removes them on exit. If you want nothing outside the application folder, even temporarily,
 use the ZIP build.
@@ -566,9 +566,9 @@ npm run typecheck
 npm run build
 npm run smoke         # headless end-to-end UI/engine smoke test + screenshots
 npm run dist          # unpacked build in release/win-unpacked
-npm run dist:zip      # CloudDock-2.0.0-x64.zip
-npm run dist:portable # CloudDock-2.0.0-portable.exe
-npm run dist:installer # CloudDock-Setup-2.0.0.exe
+npm run dist:zip      # CloudDock-2.0.1-x64.zip
+npm run dist:portable # CloudDock-2.0.1-portable.exe
+npm run dist:installer # CloudDock-Setup-2.0.1.exe
 npm run dist:all      # ZIP + portable + installer
 npm run checksums     # regenerate release/SHA256SUMS.txt
 ```
