@@ -128,7 +128,8 @@ analytics, a remote database, or an update phone-home.
 - Keep user-facing strings clear and actionable. Error messages should say what failed and what to do
   next.
 - Never log credentials, tokens, cookies, or full user paths.
-- Keep `CloudDockData` portable: new state belongs inside it, not `%APPDATA%`.
+- Keep all application state inside the resolved `CloudDockData` folder; do not add separate
+  `%APPDATA%` or `%LOCALAPPDATA%` writes outside that folder.
 
 ---
 

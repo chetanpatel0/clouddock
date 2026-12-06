@@ -2012,7 +2012,7 @@ export function SettingsPage() {
 						</div>
 						<div>
 							<h3>Data &amp; maintenance</h3>
-							<p>{engine?.portable ? 'Portable profile. No registry, no logs.' : 'Installed profile with portable data.'}</p>
+							<p>{engine?.portable ? 'Portable profile. No registry, no logs.' : 'Installed profile. Data stays in the folder shown below.'}</p>
 						</div>
 						<Badge tone="green">
 							<Shield size={11} /> {engine?.portable ? 'Portable' : 'Local data'}
@@ -2098,7 +2098,7 @@ export function SettingsPage() {
 						</div>
 						<p className="form-note">
 							“Clear caches, indexes &amp; integration” keeps your locations and settings. “Remove all traces” deletes the
-							whole portable profile — settings, indexes, thumbnails, cached files, cloud logins and any registry entries
+							whole local profile — settings, indexes, thumbnails, cached files, cloud logins and any registry entries
 							this app could have created — then restarts with a clean install. Your actual files are never touched.
 						</p>
 					</div>
@@ -2198,8 +2198,9 @@ export function SettingsPage() {
 			</div>
 
 			<p className="settings-footnote">
-				CloudDock keeps every setting, index, cache and credential in one folder beside the application. It does not
-				collect analytics or telemetry, and cloud credentials never leave this PC except when talking directly to the
+				CloudDock keeps every setting, index, cache and credential in one local data folder — beside the app for
+				portable and per-user builds, or in your Windows profile for an all-users install. It does not collect
+				analytics or telemetry, and cloud credentials never leave this PC except when talking directly to the
 				provider you configured.
 			</p>
 
@@ -2314,7 +2315,7 @@ export function SettingsPage() {
 			<ConfirmDialog
 				open={confirmPurge}
 				title="Remove every trace and reset CloudDock?"
-				message="This permanently deletes the entire portable profile beside the app: settings, sources, indexes, thumbnails, cached files, cloud logins, temporary files and any registry entries this app could have created. Your actual files are never touched. CloudDock will restart with a clean install."
+				message="This permanently deletes the entire local profile: settings, sources, indexes, thumbnails, cached files, cloud logins, temporary files and any registry entries this app could have created. Your actual files are never touched. CloudDock will restart with a clean install."
 				confirmLabel={purging ? 'Removing…' : 'Remove all traces'}
 				danger
 				busy={purging}

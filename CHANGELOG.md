@@ -4,16 +4,57 @@ All notable changes to CloudDock are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
-CloudDock 2.0.0 is the first public release. CloudDock 2.0.1 is a security and maintenance update.
-Earlier builds were private development snapshots and were not tagged or published, so there is no
-reliable historical patch list to reproduce. If you have notes for a pre-2.0 build, add them above
-2.0.0.
+CloudDock 2.0.0 is the first public release. CloudDock 2.0.1 is a security and maintenance update,
+and 2.0.2 fixes all-users installs. Earlier builds were private development snapshots and were not
+tagged or published, so there is no reliable historical patch list to reproduce. If you have notes
+for a pre-2.0 build, add them above 2.0.0.
 
 ---
 
 ## [Unreleased]
 
 Nothing yet. Add upcoming user-visible changes here before a release.
+
+---
+
+## [2.0.2] — 2026-12-06
+
+Bug-fix release for all-users installs. There are no feature changes.
+
+### Fixed
+
+- CloudDock now starts after an **all-users** install under `C:\Program Files`. Program Files is
+  read-only for standard users, so an installed copy automatically keeps its data in
+  `%LOCALAPPDATA%\CloudDock\CloudDockData` instead of failing with `EPERM` while creating
+  `CloudDockData` beside `CloudDock.exe`.
+- Each Windows user on an all-users install gets a private profile, so cloud credentials, cookies,
+  and browser sessions are not shared between accounts.
+- Portable ZIPs, the single-file portable launcher, and per-user installs keep the original
+  beside-the-app `CloudDockData` layout.
+- Updated the startup error message, in-app text, and README to explain the data location for each
+  install type.
+
+### Release assets
+
+| Asset | Purpose |
+| --- | --- |
+| `CloudDock-2.0.2-x64.zip` | Portable ZIP build |
+| `CloudDock-2.0.2-portable.exe` | Single-file portable launcher |
+| `CloudDock-Setup-2.0.2.exe` | NSIS installer (per-user or all-users) |
+| `SHA256SUMS.txt` | SHA-256 checksums for all three builds |
+
+Download them from the [v2.0.2 release](https://github.com/chetanpatel0/clouddock/releases/tag/v2.0.2).
+
+### Known issues
+
+The [2.0.0 known issues](https://github.com/chetanpatel0/clouddock/blob/main/CHANGELOG.md#known-issues-in-200)
+still apply. The builds remain unsigned, Google Drive still needs installed Chrome or Edge, and cloud
+mounts still require WinFsp.
+
+An all-users install starts each Windows user with a fresh private profile. If an administrator
+previously created settings by running the old all-users build elevated, that old profile remains in
+the install folder and is not copied automatically; use **Settings → Backup & transfer** to move
+anything you need.
 
 ---
 
@@ -40,7 +81,7 @@ Security and maintenance release. There are no feature changes.
 | --- | --- |
 | `CloudDock-2.0.1-x64.zip` | Portable ZIP build |
 | `CloudDock-2.0.1-portable.exe` | Single-file portable launcher |
-| `CloudDock-Setup-2.0.1.exe` | Per-user NSIS installer |
+| `CloudDock-Setup-2.0.1.exe` | NSIS installer |
 | `SHA256SUMS.txt` | SHA-256 checksums for all three builds |
 
 Download them from the [v2.0.1 release](https://github.com/chetanpatel0/clouddock/releases/tag/v2.0.1).
@@ -211,7 +252,7 @@ mounts still require WinFsp.
 | --- | --- |
 | `CloudDock-2.0.0-x64.zip` | Portable ZIP build |
 | `CloudDock-2.0.0-portable.exe` | Single-file portable launcher |
-| `CloudDock-Setup-2.0.0.exe` | Per-user NSIS installer |
+| `CloudDock-Setup-2.0.0.exe` | NSIS installer |
 | `SHA256SUMS.txt` | SHA-256 checksums for all three builds |
 
 Download them from the [v2.0.0 release](https://github.com/chetanpatel0/clouddock/releases/tag/v2.0.0).
@@ -233,10 +274,12 @@ Download them from the [v2.0.0 release](https://github.com/chetanpatel0/clouddoc
 
 | Version | Date | Status |
 | --- | --- | --- |
+| 2.0.2 | 2026-12-06 | All-users install fix |
 | 2.0.1 | 2026-12-05 | Security and maintenance release |
 | 2.0.0 | 2026-12-04 | First public release |
 | 1.x | — | Private development builds; no public tags or reliable patch notes |
 
-[Unreleased]: https://github.com/chetanpatel0/clouddock/compare/v2.0.1...HEAD
+[Unreleased]: https://github.com/chetanpatel0/clouddock/compare/v2.0.2...HEAD
+[2.0.2]: https://github.com/chetanpatel0/clouddock/releases/tag/v2.0.2
 [2.0.1]: https://github.com/chetanpatel0/clouddock/releases/tag/v2.0.1
 [2.0.0]: https://github.com/chetanpatel0/clouddock/releases/tag/v2.0.0

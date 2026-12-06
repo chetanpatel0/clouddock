@@ -6,9 +6,10 @@ CloudDock is a local-first Windows drive hub. It indexes your local disks and cl
 place, lets you browse and search everything from one window, mounts any source as a real drive
 letter, and finds byte-identical duplicates without uploading your files to a CloudDock server.
 
-There is no CloudDock account, no telemetry, and no cloud database. The entire application state
-lives in a `CloudDockData` folder beside `CloudDock.exe`, so the app stays portable and your cloud
-credentials stay on your PC.
+There is no CloudDock account, no telemetry, and no cloud database. Portable and per-user builds
+keep the entire application state in a `CloudDockData` folder beside `CloudDock.exe`. An all-users
+install keeps each Windows user's state in `%LOCALAPPDATA%\CloudDock\CloudDockData`, because
+Program Files is read-only for standard users. Either way, your cloud credentials stay on your PC.
 
 [![Release](https://img.shields.io/github/v/release/chetanpatel0/clouddock?include_prereleases&sort=semver)](https://github.com/chetanpatel0/clouddock/releases)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
@@ -38,16 +39,16 @@ WebDAV, a NAS, and local disks, and who want one calm window instead of a dozen 
 
 ---
 
-## Download CloudDock 2.0.1
+## Download CloudDock 2.0.2
 
 All builds are for **Windows 10/11 x64**. Download them from the
 [latest GitHub Release](https://github.com/chetanpatel0/clouddock/releases/latest).
 
 | Build | File | Best for |
 | --- | --- | --- |
-| **Installer** (recommended) | [`CloudDock-Setup-2.0.1.exe`](https://github.com/chetanpatel0/clouddock/releases/latest/download/CloudDock-Setup-2.0.1.exe) | Normal desktop use. Per-user install, Start Menu and desktop shortcuts, standard Windows uninstall entry. |
-| **Portable ZIP** | [`CloudDock-2.0.1-x64.zip`](https://github.com/chetanpatel0/clouddock/releases/latest/download/CloudDock-2.0.1-x64.zip) | A fully self-contained folder. Extract anywhere and run `CloudDock.exe`. |
-| **Single-file portable** | [`CloudDock-2.0.1-portable.exe`](https://github.com/chetanpatel0/clouddock/releases/latest/download/CloudDock-2.0.1-portable.exe) | One `.exe` to carry around. It unpacks to `%TEMP%` while running. |
+| **Installer** (recommended) | [`CloudDock-Setup-2.0.2.exe`](https://github.com/chetanpatel0/clouddock/releases/latest/download/CloudDock-Setup-2.0.2.exe) | Per-user or all-users install, Start Menu and desktop shortcuts, standard Windows uninstall entry. |
+| **Portable ZIP** | [`CloudDock-2.0.2-x64.zip`](https://github.com/chetanpatel0/clouddock/releases/latest/download/CloudDock-2.0.2-x64.zip) | A fully self-contained folder. Extract anywhere and run `CloudDock.exe`. |
+| **Single-file portable** | [`CloudDock-2.0.2-portable.exe`](https://github.com/chetanpatel0/clouddock/releases/latest/download/CloudDock-2.0.2-portable.exe) | One `.exe` to carry around. It unpacks to `%TEMP%` while running. |
 | **Checksums** | [`SHA256SUMS.txt`](https://github.com/chetanpatel0/clouddock/releases/latest/download/SHA256SUMS.txt) | Verify that a download is complete and unmodified. |
 
 ### Verify a download
@@ -55,7 +56,7 @@ All builds are for **Windows 10/11 x64**. Download them from the
 In PowerShell, in the folder where you saved the files:
 
 ```powershell
-Get-FileHash .\CloudDock-Setup-2.0.1.exe -Algorithm SHA256
+Get-FileHash .\CloudDock-Setup-2.0.2.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -72,20 +73,24 @@ release page also shows the same values. If they differ, delete the download and
 
 ### Installer
 
-1. Run `CloudDock-Setup-2.0.1.exe`.
-2. The per-user installer needs no administrator rights. Choose any writable folder.
+1. Run `CloudDock-Setup-2.0.2.exe`.
+2. Choose **Install for me only** for a normal per-user install with no administrator rights, or
+   **Install for all users** for a shared PC. The all-users option installs under Program Files and
+   asks for administrator approval once.
 3. Launch **CloudDock** from the Start Menu or the desktop shortcut.
 
-The installer creates the normal Windows uninstall entry. CloudDock keeps its data in
-`CloudDockData` beside `CloudDock.exe` (by default under
-`%LOCALAPPDATA%\Programs\CloudDock\`). **Settings → Data & maintenance → Remove all traces** wipes
-the profile without uninstalling the app. Uninstalling from **Settings → Apps** removes the whole
-install folder, including `CloudDockData`, so make a backup first if you want to keep your settings,
-indexes, or cloud logins.
+The installer creates the normal Windows uninstall entry. Portable and per-user installs keep their
+data in `CloudDockData` beside `CloudDock.exe` (a per-user install defaults to
+`%LOCALAPPDATA%\Programs\CloudDock\`). An all-users install keeps each Windows user's data in
+`%LOCALAPPDATA%\CloudDock\CloudDockData`, so every user gets a private profile without needing write
+access to Program Files. **Settings → Data & maintenance → Remove all traces** wipes the profile
+without uninstalling the app. Uninstalling from **Settings → Apps** removes the whole install folder,
+including `CloudDockData` for portable and per-user installs, so make a backup first if you want to
+keep your settings, indexes, or cloud logins.
 
 ### ZIP build
 
-1. Download `CloudDock-2.0.1-x64.zip`.
+1. Download `CloudDock-2.0.2-x64.zip`.
 2. Extract it anywhere you can write: Desktop, a USB stick, an external SSD.
 3. Run `CloudDock.exe`.
 
@@ -95,7 +100,7 @@ folders are migrated automatically.
 
 ### Single-file portable build
 
-`CloudDock-2.0.1-portable.exe` is a self-extracting launcher for the same app. It keeps
+`CloudDock-2.0.2-portable.exe` is a self-extracting launcher for the same app. It keeps
 `CloudDockData` beside the `.exe` you launched, but unpacks its program files into `%TEMP%` while it
 runs and removes them on exit. If you want nothing outside the application folder, even temporarily,
 use the ZIP build.
@@ -484,6 +489,10 @@ the capacity of the disk that hosts rclone's cache.
 `TEMP`, `TMP`, `RCLONE_CONFIG`, and `RCLONE_CACHE_DIR` are redirected into this folder for the app
 and every child process it starts, so rclone and PowerShell drop nothing in your user profile.
 
+For the portable ZIP, the single-file launcher, and a per-user install, this folder sits beside
+`CloudDock.exe`. An all-users install keeps it in `%LOCALAPPDATA%\CloudDock\CloudDockData`, so each
+Windows user has a private profile that a standard user can write to.
+
 ### Portable guarantees
 
 The app itself:
@@ -494,9 +503,10 @@ The app itself:
 - writes **no** application log files (Chromium may emit a `debug.log` beside the executable on a
   low-level error);
 - keeps settings, indexes, thumbnails, caches, crash dumps, OAuth tokens, and temporary files inside
-  `CloudDockData`;
+  `CloudDockData` (beside the app for portable and per-user builds; under
+  `%LOCALAPPDATA%\CloudDock\CloudDockData` for an all-users install);
 - disables Chromium's HTTP disk cache and shader disk cache;
-- stores the cloud engine config next to the app, not in `%APPDATA%`;
+- stores the cloud engine config inside `CloudDockData`, never in a shared or roaming location;
 - never phones home or sends analytics/telemetry.
 
 ### Backup and transfer
@@ -566,9 +576,9 @@ npm run typecheck
 npm run build
 npm run smoke         # headless end-to-end UI/engine smoke test + screenshots
 npm run dist          # unpacked build in release/win-unpacked
-npm run dist:zip      # CloudDock-2.0.1-x64.zip
-npm run dist:portable # CloudDock-2.0.1-portable.exe
-npm run dist:installer # CloudDock-Setup-2.0.1.exe
+npm run dist:zip      # CloudDock-2.0.2-x64.zip
+npm run dist:portable # CloudDock-2.0.2-portable.exe
+npm run dist:installer # CloudDock-Setup-2.0.2.exe
 npm run dist:all      # ZIP + portable + installer
 npm run checksums     # regenerate release/SHA256SUMS.txt
 ```

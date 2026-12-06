@@ -17,6 +17,10 @@ import { APP_NAME, DATA_FOLDER, LEGACY_DATA_FOLDER } from '../shared/types';
  * sets PORTABLE_EXECUTABLE_DIR so the data folder still ends up next to the
  * real portable .exe the user launched. The per-user installer is writable,
  * so the same layout works for an installed copy.
+ *
+ * An all-users install lives in Program Files, which a standard user cannot
+ * write to. Those builds keep each Windows user's profile in
+ * %LOCALAPPDATA%\CloudDock\CloudDockData instead of asking for elevation.
  */
 
 const PURGE_MARKER = 'purge.pending';
@@ -31,9 +35,11 @@ const HOST_RCLONE_CACHE = process.env.RCLONE_CACHE_DIR;
 export interface PortableInfo {
 	dataDir: string;
 	baseDir: string;
-	/** Always true for this build; kept for UI/diagnostics. */
+	/** True when data stays beside the application; false for an all-users install. */
 	portable: boolean;
 	installed: boolean;
+	/** True when an installed copy keeps its profile in %LOCALAPPDATA%. */
+	fallback: boolean;
 }
 
 function migrateLegacyFolder(baseDir: string): void {
@@ -59,6 +65,47 @@ function migrateLegacyFolder(baseDir: string): void {
 	}
 }
 
+function canWrite(dir: string): boolean {
+	try {
+		fs.mkdirSync(dir, { recursive: true });
+		const probe = path.join(dir, `.write-test-${process.pid}`);
+		fs.writeFileSync(probe, 'ok', 'utf8');
+		fs.rmSync(probe, { force: true });
+		return true;
+	} catch {
+		return false;
+	}
+}
+
+function isInside(file: string, root: string | undefined): boolean {
+	if (!root) return false;
+	const rel = path.relative(path.resolve(root), path.resolve(file));
+	return rel === '' || (!rel.startsWith('..') && !path.isAbsolute(rel));
+}
+
+function isProtectedInstall(): boolean {
+	return [
+		process.env.ProgramFiles,
+		process.env['ProgramFiles(x86)'],
+		process.env.ProgramW6432
+	].some((root) => isInside(process.execPath, root));
+}
+
+/** NSIS creates this beside the app; a ZIP or portable copy does not. */
+function hasUninstaller(baseDir: string): boolean {
+	try {
+		return fs.readdirSync(baseDir).some((name) => /^Uninstall .+\.exe$/i.test(name));
+	} catch {
+		return false;
+	}
+}
+
+function perUserDataDir(): string {
+	const local = (process.env.LOCALAPPDATA ?? '').trim();
+	const base = local || path.join(app.getPath('home'), 'AppData', 'Local');
+	return path.join(base, APP_NAME, DATA_FOLDER);
+}
+
 export function resolvePortable(): PortableInfo {
 	const installed = app.isPackaged && !(process.env.PORTABLE_EXECUTABLE_DIR ?? '').trim();
 	if (!app.isPackaged) {
@@ -68,13 +115,48 @@ export function resolvePortable(): PortableInfo {
 			dataDir: path.join(root, DATA_FOLDER),
 			baseDir: root,
 			portable: true,
-			installed: false
+			installed: false,
+			fallback: false
 		};
 	}
+
 	const portableDir = (process.env.PORTABLE_EXECUTABLE_DIR ?? '').trim();
 	const baseDir = portableDir || path.dirname(process.execPath);
-	migrateLegacyFolder(baseDir);
-	return { dataDir: path.join(baseDir, DATA_FOLDER), baseDir, portable: true, installed };
+	const besideApp = path.join(baseDir, DATA_FOLDER);
+
+	// The single-file launcher must keep its profile beside the outer .exe so
+	// the profile travels with it. Read-only media gets the normal clear error.
+	if (portableDir) {
+		migrateLegacyFolder(baseDir);
+		return { dataDir: besideApp, baseDir, portable: true, installed, fallback: false };
+	}
+
+	// A default all-users install lives under Program Files. It is readable to
+	// everyone but writable only to administrators, so a standard user cannot
+	// create CloudDockData there. Use a per-user profile instead of requiring
+	// elevation every time CloudDock starts.
+	const protectedInstall = isProtectedInstall();
+	if (!protectedInstall && canWrite(besideApp)) {
+		migrateLegacyFolder(baseDir);
+		return { dataDir: besideApp, baseDir, portable: true, installed, fallback: false };
+	}
+
+	// Also cover a custom all-users install folder outside Program Files. The
+	// NSIS uninstaller is the marker that this is an installed copy, not a
+	// read-only ZIP/portable extraction that should stay self-contained.
+	if (protectedInstall || hasUninstaller(baseDir)) {
+		return {
+			dataDir: perUserDataDir(),
+			baseDir,
+			portable: false,
+			installed,
+			fallback: true
+		};
+	}
+
+	// Portable copy on read-only media: report the unwritable location instead
+	// of quietly storing data on this PC.
+	return { dataDir: besideApp, baseDir, portable: true, installed, fallback: false };
 }
 
 function ensureWritable(dir: string): void {
@@ -117,9 +199,10 @@ export function failPortable(error: unknown): void {
 	const message = error instanceof Error ? error.message : String(error);
 	dialog.showErrorBox(
 		`${APP_NAME} cannot start`,
-		`${APP_NAME} keeps all of its data next to the application and never writes to AppData or the registry.\n\n` +
-			`The chosen folder is not writable:\n${message}\n\n` +
-			`Move ${APP_NAME} (or the ${APP_NAME} folder) somewhere you can write, such as your Desktop or a USB drive, then start it again.`
+		`${APP_NAME} keeps its data in a CloudDockData folder next to the application, or in your Windows user profile for an all-users install.\n\n` +
+			`The data folder is not writable:\n${message}\n\n` +
+			`For a portable copy, move ${APP_NAME} (or the ${APP_NAME} folder) somewhere you can write, such as your Desktop or a USB drive. ` +
+			`For an installed copy, reinstall ${APP_NAME} for your user or check the folder permissions shown above, then start it again.`
 	);
 	app.exit(1);
 }

@@ -1,7 +1,7 @@
 {
   "name": "clouddock",
   "productName": "CloudDock",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "CloudDock — one window for every disk, folder and cloud drive. A local-first Windows drive hub powered by rclone-extra.",
   "main": "dist-electron/main.js",
   "author": "Chetan Patel (https://github.com/chetanpatel0)",
